@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quizzy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Quizzy home">
+          <span class="brand-mark">Q</span>
+          <span>Quizzy</span>
+        </a>
+        <button class="menu-button" id="menuButton" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <main>
+        <section class="quiz-card" id="quizCard">
+          <div id="startScreen" class="screen start-screen">
+            <div class="hero-icon" aria-hidden="true">
+              <span class="spark spark-one">✦</span>
+              <span class="spark spark-two">✦</span>
+              <span class="book">
+                <span class="book-page left-page"></span>
+                <span class="book-page right-page"></span>
+                <span class="question-mark">?</span>
+              </span>
+            </div>
+            <p class="eyebrow">GENERAL KNOWLEDGE</p>
+            <h1>Ready to test<br />your knowledge?</h1>
+            <p class="start-copy">Answer 10 questions and see how much you know.</p>
+            <button class="primary-button" id="startButton">
+              Start quiz
+              <span aria-hidden="true">→</span>
+            </button>
+            <div class="quiz-details">
+              <div><span class="detail-icon">▦</span><strong>10</strong><small>Questions</small></div>
+              <div><span class="detail-icon">◷</span><strong>15s</strong><small>Per question</small></div>
+              <div><span class="detail-icon">✓</span><strong>Easy</strong><small>Difficulty</small></div>
+            </div>
+          </div>
+
+          <div id="questionScreen" class="screen question-screen" hidden>
+            <div class="question-header">
+              <div>
+                <p class="eyebrow">QUESTION <span id="questionNumber">1</span> OF <span id="questionTotal">10</span></p>
+                <h2 id="questionText"></h2>
+              </div>
+              <div class="timer" id="timer" aria-label="Time remaining">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <circle class="timer-track" cx="22" cy="22" r="18"></circle>
+                  <circle class="timer-progress" id="timerProgress" cx="22" cy="22" r="18"></circle>
+                </svg>
+                <strong id="timerText">15</strong>
+              </div>
+            </div>
+            <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="answers" id="answers"></div>
+            <button class="primary-button next-button" id="nextButton" disabled>
+              Next question
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div id="resultScreen" class="screen result-screen" hidden>
+            <div class="result-icon" id="resultIcon">★</div>
+            <p class="eyebrow">QUIZ COMPLETE</p>
+            <h1 id="resultTitle">Great job!</h1>
+            <p class="start-copy" id="resultCopy">You did really well.</p>
+            <div class="score-ring">
+              <div>
+                <strong id="scoreValue">8</strong>
+                <small>out of 10</small>
+              </div>
+            </div>
+            <div class="result-stats">
+              <div><span class="stat-icon correct">✓</span><strong id="correctCount">8</strong><small>Correct</small></div>
+              <div><span class="stat-icon wrong">×</span><strong id="wrongCount">2</strong><small>Incorrect</small></div>
+            </div>
+            <button class="primary-button" id="restartButton">
+              Try again
+              <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
